@@ -1,0 +1,12 @@
+# Sin secretos: MotherDuck toma el token de la variable de entorno MOTHERDUCK_TOKEN.
+site_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'warehouse/dev.duckdb') }}"
+      threads: 4
+    prod:
+      type: duckdb
+      path: "md:site_analytics"
+      threads: 4

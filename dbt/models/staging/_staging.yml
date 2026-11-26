@@ -1,0 +1,35 @@
+models:
+  - name: stg_events
+    description: Eventos limpios y tipados, con hora de CDMX y propiedades frecuentes como columnas.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_at_utc
+        data_tests: [not_null]
+      - name: session_id
+        data_tests: [not_null]
+      - name: event_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - page_view
+                  - giro_select
+                  - demo_open
+                  - demo_preview
+                  - package_click
+                  - whatsapp_click
+                  - cv_download
+                  - linkedin_click
+                  - email_click
+      - name: device
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [mobile, tablet, desktop]
+      - name: page_audience
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [negocio, reclutador]

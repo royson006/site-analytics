@@ -1,0 +1,15 @@
+# Warehouse local y artefactos de dbt: nunca se suben datos reales a este repo.
+warehouse/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+dbt/.user.yml

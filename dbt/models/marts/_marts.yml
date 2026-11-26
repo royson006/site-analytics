@@ -1,0 +1,41 @@
+models:
+  - name: fct_sessions
+    description: Un renglón por sesión (pestaña), con origen, audiencia y qué hizo.
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [directo, buscador, linkedin, redes sociales, referido, campaña]
+      - name: duration_s
+        data_tests:
+          - not_null
+
+  - name: mart_daily
+    description: Serie diaria en hora de CDMX; los días sin visitas aparecen en cero.
+    columns:
+      - name: day
+        data_tests: [unique, not_null]
+
+  - name: mart_funnel
+    description: Embudo acumulativo de la audiencia de negocio.
+    columns:
+      - name: step
+        data_tests: [unique, not_null]
+
+  - name: mart_demos
+    description: Sesiones, pruebas y contactos por demo.
+    columns:
+      - name: demo
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [landing, menu, catalogo, agenda]
+
+  - name: mart_ctas
+    description: Clics en botones de contacto por ubicación y audiencia.

@@ -1,0 +1,29 @@
+# CI: cada cambio se prueba de punta a punta con datos sintéticos (sin secretos).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Dependencias
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Tests del extractor
+        run: uv run pytest -q
+      - name: Extracción (fixture sintético)
+        run: uv run python -m extract.d1_extract --target dev --from-file fixtures/events_sample.jsonl
+      - name: dbt build (modelos + tests de datos)
+        run: uv run dbt build --project-dir dbt --profiles-dir dbt --target dev

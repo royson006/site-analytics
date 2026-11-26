@@ -1,0 +1,13 @@
+sources:
+  - name: raw
+    description: Capa raw, cargada tal cual desde Cloudflare D1 por extract/d1_extract.py.
+    tables:
+      - name: events
+        description: Un renglón por evento recibido en /api/e del sitio.
+        loaded_at_field: _loaded_at
+        config:
+          freshness:
+            warn_after: { count: 36, period: hour }
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
