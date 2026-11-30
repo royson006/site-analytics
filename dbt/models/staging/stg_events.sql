@@ -41,8 +41,9 @@ select
     cast(event_at_utc + interval ({{ var('utc_offset_hours') }}) hour as date) as event_date_mx,
     -- "demo" llega como ruta (/demos/menu/) o como nombre (menu): se normaliza al nombre.
     nullif(regexp_extract(coalesce(demo_raw, ''), '([a-z-]+)/?$', 1), '')  as demo,
+    -- Solo el perfil profesional es para reclutadores; el resto (también /en/) es de negocio.
     case
-        when page_path like '/en/%' or page_path = '/ingeniero-de-datos/' then 'reclutador'
+        when page_path in ('/ingeniero-de-datos/', '/en/data-engineer/') then 'reclutador'
         else 'negocio'
     end                                                                    as page_audience
 from typed
